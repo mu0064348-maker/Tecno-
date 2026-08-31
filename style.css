@@ -1,1 +1,1103 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
 
+html,
+body {
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  background: #020617;
+
+  color: white;
+}
+
+
+body {
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+}
+
+
+/* =================================
+   APP
+================================= */
+
+#app {
+  width: min(100%, 900px);
+
+  height: 100vh;
+
+  position: relative;
+
+  overflow: hidden;
+
+  background: #020617;
+}
+
+
+/* =================================
+   SCREENS
+================================= */
+
+.screen {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 100;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  padding: 25px;
+
+  background:
+    radial-gradient(
+      circle at 50% 25%,
+      #172554,
+      #020617 70%
+    );
+}
+
+
+.hidden {
+  display: none !important;
+}
+
+
+/* =================================
+   LOGO
+================================= */
+
+.logo {
+  margin-bottom: 45px;
+}
+
+.logo-small {
+  font-size: 12px;
+
+  letter-spacing: 6px;
+
+  opacity: .65;
+}
+
+.logo h1 {
+  font-size: clamp(
+    42px,
+    10vw,
+    82px
+  );
+
+  letter-spacing: 7px;
+
+  margin: 8px 0;
+
+  text-shadow:
+    0 0 10px #22d3ee,
+    0 0 30px #2563eb;
+}
+
+.logo-subtitle {
+  font-size: 12px;
+
+  letter-spacing: 5px;
+
+  color: #22d3ee;
+}
+
+
+/* =================================
+   BUTTONS
+================================= */
+
+button {
+  border: 1px solid #334155;
+
+  border-radius: 12px;
+
+  padding: 14px 28px;
+
+  margin: 6px;
+
+  min-width: 210px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #4f46e5
+    );
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition:
+    transform .12s,
+    box-shadow .12s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 5px 20px rgba(
+      37,
+      99,
+      235,
+      .35
+    );
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+
+/* =================================
+   MENU STATS
+================================= */
+
+.menu-stats {
+  display: flex;
+
+  gap: 30px;
+
+  margin-top: 35px;
+
+  opacity: .8;
+}
+
+
+/* =================================
+   HUD
+================================= */
+
+#gameScreen {
+  position: absolute;
+
+  inset: 0;
+
+  background: #020617;
+}
+
+
+#hud {
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 80px;
+
+  z-index: 50;
+
+  padding: 10px 15px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  background:
+    rgba(
+      2,
+      6,
+      23,
+      .85
+    );
+
+  border-bottom:
+    1px solid
+    #334155;
+
+  backdrop-filter:
+    blur(8px);
+}
+
+
+.hud-left {
+  display: flex;
+
+  gap: 10px;
+
+  align-items: center;
+}
+
+
+.player-level {
+  font-size: 13px;
+
+  padding: 9px;
+
+  border-radius: 8px;
+
+  background: #1e293b;
+}
+
+
+.bars {
+  width: 150px;
+}
+
+
+.bar {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  margin: 2px 0;
+}
+
+
+.bar > div {
+  width: 125px;
+
+  height: 7px;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  background: #1e293b;
+}
+
+
+.bar > div > div {
+  height: 100%;
+
+  width: 100%;
+
+  transition: width .2s;
+}
+
+
+.health > div > div {
+  background: #ef4444;
+}
+
+
+.energy > div > div {
+  background: #22d3ee;
+}
+
+
+.xp-container {
+  height: 4px;
+
+  width: 125px;
+
+  margin-left: 19px;
+
+  background: #1e293b;
+
+  border-radius: 5px;
+}
+
+
+#xpBar {
+  height: 100%;
+
+  width: 0%;
+
+  background: #a855f7;
+
+  transition: width .2s;
+}
+
+
+.hud-right {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  font-size: 14px;
+}
+
+
+#pauseButton {
+  min-width: 42px;
+
+  width: 42px;
+
+  height: 40px;
+
+  padding: 0;
+
+  margin: 0;
+}
+
+
+/* =================================
+   WORLD
+================================= */
+
+#world {
+  position: absolute;
+
+  top: 80px;
+
+  bottom: 0;
+
+  left: 0;
+
+  right: 0;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #020617,
+      #172554 65%,
+      #312e81
+    );
+}
+
+
+/* =================================
+   SKY
+================================= */
+
+.sky {
+  position: absolute;
+
+  inset: 0;
+
+  overflow: hidden;
+}
+
+
+.moon {
+  position: absolute;
+
+  top: 35px;
+
+  right: 9%;
+
+  font-size: 70px;
+
+  color: #e0f2fe;
+
+  filter:
+    drop-shadow(
+      0 0 20px
+      rgba(
+        255,
+        255,
+        255,
+        .5
+      )
+    );
+}
+
+
+.stars {
+  position: absolute;
+
+  inset: 0;
+
+  opacity: .7;
+
+  background-image:
+    radial-gradient(
+      white 1px,
+      transparent 1px
+    );
+
+  background-size:
+    80px 70px;
+}
+
+
+/* =================================
+   BUILDINGS
+================================= */
+
+.buildings {
+  position: absolute;
+
+  left: 0;
+
+  width: 100%;
+
+  bottom: 130px;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  gap: 6px;
+}
+
+
+.buildings::before,
+.buildings::after {
+  content: "";
+
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+}
+
+
+.back-buildings {
+  height: 260px;
+
+  opacity: .35;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #0f172a 0 45px,
+      #111827 46px 85px
+    );
+}
+
+
+.middle-buildings {
+  height: 210px;
+
+  opacity: .6;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #111827 0 55px,
+      #1e293b 56px 100px
+    );
+}
+
+
+.front-buildings {
+  height: 160px;
+
+  opacity: .9;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #020617 0 65px,
+      #0f172a 66px 120px
+    );
+}
+
+
+/* =================================
+   ROAD
+================================= */
+
+.road {
+  position: absolute;
+
+  bottom: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 130px;
+
+  background:
+    linear-gradient(
+      #111827,
+      #020617
+    );
+
+  border-top:
+    3px solid
+    #22d3ee;
+
+  z-index: 3;
+}
+
+
+.road-line {
+  position: absolute;
+
+  width: 100px;
+
+  height: 5px;
+
+  background: #64748b;
+
+  opacity: .6;
+
+  top: 65px;
+
+  animation:
+    roadMove 1.2s
+    linear infinite;
+}
+
+
+.line1 {
+  left: 0;
+}
+
+
+.line2 {
+  left: 35%;
+
+  animation-delay: -.4s;
+}
+
+
+.line3 {
+  left: 70%;
+
+  animation-delay: -.8s;
+}
+
+
+@keyframes roadMove {
+
+  from {
+    transform:
+      translateX(0);
+  }
+
+  to {
+    transform:
+      translateX(180px);
+  }
+
+}
+
+
+/* =================================
+   PLAYER
+================================= */
+
+#player {
+  position: absolute;
+
+  width: 60px;
+
+  height: 75px;
+
+  left: 50%;
+
+  bottom: 125px;
+
+  transform:
+    translateX(-50%);
+
+  z-index: 20;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  user-select: none;
+}
+
+
+#playerBody {
+  font-size: 46px;
+
+  position: relative;
+
+  z-index: 2;
+
+  transition:
+    transform .12s;
+}
+
+
+#playerGlow {
+  position: absolute;
+
+  width: 65px;
+
+  height: 65px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(
+        34,
+        211,
+        238,
+        .4
+      ),
+      transparent 70%
+    );
+
+  animation:
+    glowPulse 1.2s
+    infinite alternate;
+}
+
+
+@keyframes glowPulse {
+
+  from {
+    transform: scale(.8);
+
+    opacity: .5;
+  }
+
+  to {
+    transform: scale(1.15);
+
+    opacity: 1;
+  }
+
+}
+
+
+.player-jump {
+  transform:
+    translateY(-4px)
+    scale(1.05);
+}
+
+
+.player-attack {
+  transform:
+    translateX(18px)
+    scale(1.25)
+    rotate(-8deg);
+}
+
+
+.player-hit {
+  animation:
+    hitFlash .12s
+    3;
+}
+
+
+@keyframes hitFlash {
+
+  50% {
+    filter:
+      brightness(4)
+      drop-shadow(
+        0 0 20px
+        red
+      );
+  }
+
+}
+
+
+/* =================================
+   ENEMIES
+================================= */
+
+.enemy {
+  position: absolute;
+
+  width: 58px;
+
+  height: 65px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 42px;
+
+  z-index: 15;
+}
+
+
+.enemy-health {
+  position: absolute;
+
+  top: -8px;
+
+  width: 48px;
+
+  height: 5px;
+
+  background: #450a0a;
+
+  border-radius: 5px;
+}
+
+
+.enemy-health-fill {
+  width: 100%;
+
+  height: 100%;
+
+  background: #ef4444;
+}
+
+
+/* =================================
+   COINS
+================================= */
+
+.coin {
+  position: absolute;
+
+  width: 35px;
+
+  height: 35px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 27px;
+
+  z-index: 12;
+
+  animation:
+    coinFloat .7s
+    infinite alternate;
+}
+
+
+@keyframes coinFloat {
+
+  to {
+    transform:
+      translateY(-8px)
+      rotate(10deg);
+  }
+
+}
+
+
+/* =================================
+   ENERGY
+================================= */
+
+.energy-orb {
+  position: absolute;
+
+  font-size: 30px;
+
+  z-index: 12;
+
+  animation:
+    orbPulse .6s
+    infinite alternate;
+}
+
+
+@keyframes orbPulse {
+
+  to {
+    transform: scale(1.25);
+  }
+
+}
+
+
+/* =================================
+   FLOATING TEXT
+================================= */
+
+.floating-text {
+  position: absolute;
+
+  z-index: 70;
+
+  font-size: 18px;
+
+  font-weight: bold;
+
+  pointer-events: none;
+
+  animation:
+    floatText .7s
+    forwards;
+}
+
+
+@keyframes floatText {
+
+  from {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+
+  to {
+    opacity: 0;
+
+    transform:
+      translateY(-45px);
+  }
+
+}
+
+
+/* =================================
+   MOBILE CONTROLS
+================================= */
+
+#mobileControls {
+  position: absolute;
+
+  bottom: 12px;
+
+  left: 0;
+
+  right: 0;
+
+  z-index: 80;
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 10px;
+}
+
+
+#mobileControls button {
+  min-width: 65px;
+
+  width: 65px;
+
+  height: 52px;
+
+  padding: 0;
+
+  margin: 0;
+
+  background:
+    rgba(
+      15,
+      23,
+      42,
+      .85
+    );
+}
+
+
+/* =================================
+   GAME OVER
+================================= */
+
+.game-over-title {
+  font-size: 42px;
+
+  letter-spacing: 6px;
+
+  color: #f87171;
+}
+
+
+.game-over-icon {
+  font-size: 65px;
+
+  margin: 20px;
+}
+
+
+.results {
+  display: flex;
+
+  gap: 25px;
+
+  margin: 20px;
+}
+
+
+.results div {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+  font-size: 11px;
+
+  opacity: .7;
+}
+
+
+.results b {
+  font-size: 22px;
+
+  color: white;
+
+  opacity: 1;
+}
+
+
+/* =================================
+   CHARACTER
+================================= */
+
+.character-preview {
+  margin: 20px;
+
+  font-size: 16px;
+}
+
+
+#characterPreview {
+  font-size: 80px;
+
+  margin-bottom: 15px;
+}
+
+
+.stat-box {
+  width: min(
+    100%,
+    350px
+  );
+
+  padding: 15px;
+
+  background: #1e293b;
+
+  border-radius: 12px;
+}
+
+
+.stat-box div {
+  display: flex;
+
+  justify-content: space-between;
+
+  padding: 9px;
+}
+
+
+/* =================================
+   MISSIONS
+================================= */
+
+.mission-card {
+  width: min(
+    100%,
+    430px
+  );
+
+  background: #1e293b;
+
+  padding: 15px;
+
+  border-radius: 12px;
+
+  margin: 5px;
+
+  text-align: left;
+}
+
+
+.mission-card p {
+  font-size: 12px;
+
+  opacity: .65;
+
+  margin: 5px 0;
+}
+
+
+.mission-progress {
+  width: 100%;
+
+  height: 7px;
+
+  background: #020617;
+
+  border-radius: 5px;
+
+  overflow: hidden;
+}
+
+
+.mission-progress div {
+  height: 100%;
+
+  width: 0%;
+
+  background: #22d3ee;
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (
+  max-width: 600px
+) {
+
+  #hud {
+    height: 70px;
+  }
+
+  #world {
+    top: 70px;
+  }
+
+  .bars {
+    width: 125px;
+  }
+
+  .bar > div {
+    width: 105px;
+  }
+
+  .xp-container {
+    width: 105px;
+  }
+
+  .hud-right {
+    gap: 7px;
+
+    font-size: 11px;
+  }
+
+  .moon {
+    font-size: 50px;
+  }
+
+  }
