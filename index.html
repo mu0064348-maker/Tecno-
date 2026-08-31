@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0,
+                 maximum-scale=1.0,user-scalable=no">
+
+  <title>Neon City</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app">
+
+  <!-- =========================
+       MAIN MENU
+  ========================== -->
+
+  <section id="menu" class="screen">
+
+    <div class="logo">
+
+      <div class="logo-small">
+        WELCOME TO
+      </div>
+
+      <h1>NEON CITY</h1>
+
+      <div class="logo-subtitle">
+        SURVIVE • FIGHT • EVOLVE
+      </div>
+
+    </div>
+
+
+    <div class="menu-buttons">
+
+      <button id="playButton">
+        ▶ PLAY
+      </button>
+
+      <button id="characterButton">
+        🧑 CHARACTER
+      </button>
+
+      <button id="missionsButton">
+        🎯 MISSIONS
+      </button>
+
+      <button id="settingsButton">
+        ⚙ SETTINGS
+      </button>
+
+    </div>
+
+
+    <div class="menu-stats">
+
+      <span>
+        🪙 <b id="menuCoins">0</b>
+      </span>
+
+      <span>
+        ⭐ Level <b id="menuLevel">1</b>
+      </span>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       GAME
+  ========================== -->
+
+  <section id="gameScreen" class="hidden">
+
+    <!-- HUD -->
+
+    <div id="hud">
+
+      <div class="hud-left">
+
+        <div class="player-level">
+          LV <b id="levelText">1</b>
+        </div>
+
+        <div class="bars">
+
+          <div class="bar health">
+            <span>❤️</span>
+            <div>
+              <div id="healthBar"></div>
+            </div>
+          </div>
+
+          <div class="bar energy">
+            <span>⚡</span>
+            <div>
+              <div id="energyBar"></div>
+            </div>
+          </div>
+
+          <div class="xp-container">
+
+            <div id="xpBar"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="hud-right">
+
+        <div>
+          🪙 <b id="gameCoins">0</b>
+        </div>
+
+        <div>
+          ⭐ <b id="scoreText">0</b>
+        </div>
+
+        <button id="pauseButton">
+          ⏸
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- WORLD -->
+
+    <div id="world">
+
+      <div class="sky">
+
+        <div class="moon">
+          ◐
+        </div>
+
+        <div class="stars"></div>
+
+      </div>
+
+
+      <!-- CITY -->
+
+      <div class="buildings back-buildings"></div>
+
+      <div class="buildings middle-buildings"></div>
+
+      <div class="buildings front-buildings"></div>
+
+
+      <!-- ROAD -->
+
+      <div class="road">
+
+        <div class="road-line line1"></div>
+        <div class="road-line line2"></div>
+        <div class="road-line line3"></div>
+
+      </div>
+
+
+      <!-- GAME OBJECTS -->
+
+      <div id="objects"></div>
+
+
+      <!-- PLAYER -->
+
+      <div id="player">
+
+        <div id="playerGlow"></div>
+
+        <div id="playerBody">
+          🧑‍🚀
+        </div>
+
+      </div>
+
+
+      <!-- DAMAGE / XP TEXT -->
+
+      <div id="floatingTexts"></div>
+
+
+      <!-- MOBILE CONTROLS -->
+
+      <div id="mobileControls">
+
+        <button id="leftControl">
+          ◀
+        </button>
+
+        <button id="jumpControl">
+          ▲
+        </button>
+
+        <button id="attackControl">
+          ⚔
+        </button>
+
+        <button id="rightControl">
+          ▶
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       PAUSE
+  ========================== -->
+
+  <section id="pauseScreen"
+           class="screen hidden">
+
+    <h2>PAUSED</h2>
+
+    <button id="resumeButton">
+      ▶ RESUME
+    </button>
+
+    <button id="pauseMenuButton">
+      🏠 MAIN MENU
+    </button>
+
+  </section>
+
+
+  <!-- =========================
+       GAME OVER
+  ========================== -->
+
+  <section id="gameOver"
+           class="screen hidden">
+
+    <div class="game-over-title">
+      RUN OVER
+    </div>
+
+    <div class="game-over-icon">
+      💀
+    </div>
+
+    <div class="results">
+
+      <div>
+        SCORE
+        <b id="finalScore">0</b>
+      </div>
+
+      <div>
+        COINS
+        <b id="finalCoins">0</b>
+      </div>
+
+      <div>
+        ENEMIES
+        <b id="finalKills">0</b>
+      </div>
+
+    </div>
+
+
+    <button id="retryButton">
+      🔄 RUN AGAIN
+    </button>
+
+    <button id="gameOverMenuButton">
+      🏠 MAIN MENU
+    </button>
+
+  </section>
+
+
+  <!-- =========================
+       CHARACTER
+  ========================== -->
+
+  <section id="characterScreen"
+           class="screen hidden">
+
+    <h2>CHARACTER</h2>
+
+    <div class="character-preview">
+
+      <div id="characterPreview">
+        🧑‍🚀
+      </div>
+
+      <div>
+        Level <b id="characterLevel">1</b>
+      </div>
+
+    </div>
+
+
+    <div class="stat-box">
+
+      <div>
+        ❤️ Health
+        <b id="healthStat">100</b>
+      </div>
+
+      <div>
+        ⚔ Attack
+        <b id="attackStat">20</b>
+      </div>
+
+      <div>
+        ⚡ Energy
+        <b id="energyStat">100</b>
+      </div>
+
+    </div>
+
+
+    <button id="characterBack">
+      BACK
+    </button>
+
+  </section>
+
+
+  <!-- =========================
+       MISSIONS
+  ========================== -->
+
+  <section id="missionsScreen"
+           class="screen hidden">
+
+    <h2>MISSIONS</h2>
+
+    <div class="mission-card">
+
+      <div>
+        🪙 Coin Collector
+      </div>
+
+      <p>
+        Collect 25 coins
+      </p>
+
+      <div class="mission-progress">
+
+        <div id="coinMissionBar"></div>
+
+      </div>
+
+      <small id="coinMissionText">
+        0 / 25
+      </small>
+
+    </div>
+
+
+    <div class="mission-card">
+
+      <div>
+        🤖 Robot Hunter
+      </div>
+
+      <p>
+        Defeat 15 enemies
+      </p>
+
+      <div class="mission-progress">
+
+        <div id="killMissionBar"></div>
+
+      </div>
+
+      <small id="killMissionText">
+        0 / 15
+      </small>
+
+    </div>
+
+
+    <div class="mission-card">
+
+      <div>
+        🏆 Survivor
+      </div>
+
+      <p>
+        Reach level 5
+      </p>
+
+      <div class="mission-progress">
+
+        <div id="levelMissionBar"></div>
+
+      </div>
+
+      <small id="levelMissionText">
+        Level 1 / 5
+      </small>
+
+    </div>
+
+
+    <button id="missionsBack">
+      BACK
+    </button>
+
+  </section>
+
+
+  <!-- =========================
+       SETTINGS
+  ========================== -->
+
+  <section id="settingsScreen"
+           class="screen hidden">
+
+    <h2>SETTINGS</h2>
+
+    <button id="soundButton">
+      🔊 SOUND: ON
+    </button>
+
+    <button id="resetButton">
+      ⚠ RESET SAVE
+    </button>
+
+    <button id="settingsBack">
+      BACK
+    </button>
+
+  </section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+        </html>
